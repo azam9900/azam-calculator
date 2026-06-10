@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>Calc</h1>
+    <div class="header-actions">
+      <button class="icon-btn" onclick="rotateCalc()" title="Rotate">↻</button>
+      <button class="icon-btn" id="btnFullscreen" onclick="toggleFullscreen()" title="Fullscreen">⛶</button>
+      <button class="history-toggle" onclick="toggleHistory()">History</button>
+    </div>
+  </div>
+
+  <!-- History Panel -->
+  <div class="history-panel" id="historyPanel">
+    <div class="history-empty" id="historyEmpty">No history yet</div>
+  </div>
+
+  <!-- Display -->
+  <div class="display">
+    <div class="expr-line" id="exprLine"></div>
+    <div class="main-display" id="mainDisplay">0</div>
+  </div>
+
+  <!-- Mode Toggle -->
+  <div class="mode-row">
+    <button class="mode-btn active" id="modeBasic" onclick="setMode('basic')">Basic</button>
+    <button class="mode-btn" id="modeSci" onclick="setMode('sci')">Scientific</button>
+  </div>
+
+  <!-- Basic Grid -->
+  <div class="grid grid-basic" id="gridBasic">
+    <button class="btn btn-fn" onclick="action('clear')">C</button>
+    <button class="btn btn-fn btn-del" onclick="action('del')">⌫</button>
+    <button class="btn btn-fn" onclick="action('percent')">%</button>
+    <button class="btn btn-op" onclick="action('op','÷')">÷</button>
+
+    <button class="btn" onclick="action('digit','7')">7</button>
+    <button class="btn" onclick="action('digit','8')">8</button>
+    <button class="btn" onclick="action('digit','9')">9</button>
+    <button class="btn btn-op" onclick="action('op','×')">×</button>
+
+    <button class="btn" onclick="action('digit','4')">4</button>
+    <button class="btn" onclick="action('digit','5')">5</button>
+    <button class="btn" onclick="action('digit','6')">6</button>
+    <button class="btn btn-op" onclick="action('op','−')">−</button>
+
+    <button class="btn" onclick="action('digit','1')">1</button>
+    <button class="btn" onclick="action('digit','2')">2</button>
+    <button class="btn" onclick="action('digit','3')">3</button>
+    <button class="btn btn-op" onclick="action('op','+')">+</button>
+
+    <button class="btn btn-zero" onclick="action('digit','0')">0</button>
+    <button class="btn" onclick="action('dot')">.</button>
+    <button class="btn btn-eq" onclick="action('equals')">=</button>
+  </div>
+
+  <!-- Scientific Grid -->
+  <div class="grid grid-sci" id="gridSci" style="display:none">
+    <button class="btn btn-sci" onclick="action('sci','sin')">sin</button>
+    <button class="btn btn-sci" onclick="action('sci','cos')">cos</button>
+    <button class="btn btn-sci" onclick="action('sci','tan')">tan</button>
+    <button class="btn btn-sci" onclick="action('sci','log')">log</button>
+    <button class="btn btn-sci" onclick="action('sci','ln')">ln</button>
+
+    <button class="btn btn-sci" onclick="action('sci','sqrt')">√</button>
+    <button class="btn btn-sci" onclick="action('sci','sq')">x²</button>
+    <button class="btn btn-sci" onclick="action('sci','pow')">xʸ</button>
+    <button class="btn btn-sci" onclick="action('sci','inv')">1/x</button>
+    <button class="btn btn-sci" onclick="action('sci','pi')">π</button>
+
+    <button class="btn btn-fn" onclick="action('clear')">C</button>
+    <button class="btn btn-fn btn-del" onclick="action('del')">⌫</button>
+    <button class="btn btn-fn" onclick="action('percent')">%</button>
+    <button class="btn btn-sci" onclick="action('sci','e')">e</button>
+    <button class="btn btn-op" onclick="action('op','÷')">÷</button>
+
+    <button class="btn" onclick="action('digit','7')">7</button>
+    <button class="btn" onclick="action('digit','8')">8</button>
+    <button class="btn" onclick="action('digit','9')">9</button>
+    <button class="btn btn-sci" onclick="action('paren','(')">( )</button>
+    <button class="btn btn-op" onclick="action('op','×')">×</button>
+
+    <button class="btn" onclick="action('digit','4')">4</button>
+    <button class="btn" onclick="action('digit','5')">5</button>
+    <button class="btn" onclick="action('digit','6')">6</button>
+    <button class="btn btn-sci" onclick="action('sci','abs')">|x|</button>
+    <button class="btn btn-op" onclick="action('op','−')">−</button>
+
+    <button class="btn" onclick="action('digit','1')">1</button>
+    <button class="btn" onclick="action('digit','2')">2</button>
+    <button class="btn" onclick="action('digit','3')">3</button>
+    <button class="btn btn-sci" onclick="action('sci','fact')">n!</button>
+    <button class="btn btn-op" onclick="action('op','+')">+</button>
+
+    <button class="btn btn-zero" onclick="action('digit','0')">0</button>
+    <button class="btn" onclick="action('dot')">.</button>
+    <button class="btn btn-sci" onclick="action('sci','sign')">+/−</button>
+    <button class="btn btn-eq" onclick="action('equals')">=</button>
+  </div>
+
+  <div class="footer">keyboard supported · azam-calc</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
